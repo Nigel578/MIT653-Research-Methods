@@ -133,7 +133,118 @@ Techniques, data and results of the selected studies:
 Only two studies [1], [10] test their approaches using traffic or transport data from road transport infrastructure.
 
 
-
+### 4.5 Themes and Synthesis
+ 
+**Theme 1: Threat analysis.** Threats to road infrastructure include jamming, Sybil and false data injection attacks [1], with data spoofing considered the most credible threat [3]. Threats inside vehicles involve the CAN bus, which lacks authentication and encryption of messages [5]. In the smart city domain, IoT networks are susceptible to botnet attacks [11]. Other threats can be found in the datasets CICIoT2023 [17] and Edge-IIoTset [18]. Cryptography, network security, software vulnerability detection and malware detection are classified as defence techniques in [4].
+ 
+**Theme 2: Learning-based detection.** Early work in the smart transportation domain relied on statistical and evidence-based analysis [1]. Thamilarasu and Chawla [9] proposed a deep neural network based IDS, while Banaamah and Ahmad [13] evaluated CNN, LSTM and GRU based IDS. Later works in the smart city context explored a deep maxout network [10] and a combination of a stacked autoencoder and GRU [11]. In the vehicle network domain, early studies used DNNs [19], convolutional networks [15] and LSTMs [20].
+ 
+**Theme 3: Surveys and reviews.** Gyamfi and Jurcut [12] look at edge-based IoT IDSs and Al-Matarneh and Al-Hameli [14] look at optimization-driven intrusion detection. Surveys also cover vehicle based IDSs [6], [7], [8], [21], [22] and drone and autonomous vehicle networks [23].
+ 
+**Theme 4: Datasets and evaluation.** TON_IoT gathers data on an edge, fog and cloud testbed [24], [25]. CICIoT2023 gathers data on 105 IoT devices [17] and Edge-IIoTset is used for federated learning [18]. Macro F1 is strongly affected by evaluation settings. On one vehicle benchmark, removing duplicates dropped the score from 1.00 to 0.64 [5]. Detection of zero-day attacks is difficult [2].
+ 
+**Theme 5: Edge computing, federated learning and lightweight design.** Due to resource constraints in IoT devices, detection systems must be as lightweight as possible. Gyamfi and Jurcut [12] suggest implementing detection in edge nodes. Rajeh et al. [10] implement their system on a Raspberry Pi. Al-Matarneh and Al-Hameli [14] state that current implementation costs, as well as time and energy requirements, are not ready for use. Devika et al. [16] construct a federated learning transformer model of 0.40 MB, about 40 times smaller than previous transformer models, for vehicles, which in federated learning only need to send model updates to the server [5]. Sebastian et al. [26] use an office network dataset to test their system [5]. This is not a good reflection of a vehicle's behaviour.
+ 
+**Theme 6: Robustness and explainability.** Detectors can be attacked as well. Reviews of adversarial ML on the IoT [27], [28] and on industrial IoT [29] find examples of slight changes to an input that fool a model. No detectors for vehicular traffic have been evaluated against adversarial attacks [5]. Operators require explainable AI (XAI) to interpret output.
+ 
+### 4.6 Trends, Patterns and Emerging Issues
+ 
+The field of ML/DL is shifting away from rules and statistics, and distributed models using FL/edge computing are becoming more common. More complex datasets are also being created and used. Issues such as trust, robustness and explainability are more frequently addressed, as is EU AI Act compliance [5]. Vehicle networks, however, are still the most frequently evaluated of the three components in transport systems, with only 3 of 29 papers addressing transport infrastructure: 2 on traffic signals [1], [3] and 1 on public transport [10]. The use of language models to identify intrusions [5] and of transformers [16] are some of the areas in which future detectors are likely to be made both more complex and smaller.
+ 
+### 4.7 Critical Analysis
+ 
+**Strengths.** Real world evidence was incorporated in many of the studies. These include Raspberry Pi devices in a public transport network [10], a real vehicle [15], real V2X hardware [3], traffic logs [1] and 105 IoT devices [17]. Sani et al. [5] clearly describe how they conducted their search so that their review is verifiable. Hakeem and Kim [2] also cover ML, federated learning and edge AI in the context of V2X security in a thorough review.
+ 
+**Weaknesses.** Many studies are based only on simulations or emulations, with the roadside IDS having an accuracy rate of only 79.3% [1]. High performance ratings for vehicle IDSs may be attributable to duplicates in the data [5]. Five of the six core papers analyse generic smart city or IoT solutions as opposed to transport systems [9], [11], [12], [13], [14]. Some of these studies also employ enterprise or industrial data [26], [18], which may affect the applicability of the results. Surveys mention false alarms and other real world issues that make implementation of ML techniques challenging [2]. Some papers are preprints and therefore have not undergone the peer review process.
+ 
+**Implications.** An intrusion in any of the vehicle, roadside or cloud components can propagate to the other components [4], therefore operators need to defend all layers. Researchers should use "clean" datasets, and evaluate the performance of their models in terms of macro F1 rather than accuracy [5]. Regulation of transport security is coming [5], therefore audit trails should be available in detectors from the outset. Smart city planners should evaluate detectors based on realistic transport data and cost of operation, not just benchmark figures.
+ 
+**Ethics and limitations.** Federated learning leaves raw data on the vehicle, but a server might be able to reconstruct the training data using the model updates [5]. False positives in automated systems can also lead to wrong actions being taken by the vehicle [5]. The CICIoT2023 dataset contains some attacks, however these were performed in a lab setting [17]. Ethics is rarely discussed in detail in the reviewed literature; the focus is mostly on privacy. This review includes 29 English language papers, three in-depth papers per member, and six preprints.
+ 
+### 4.8 Research Gaps
+ 
+- Very few of the reviewed studies evaluate transport infrastructure directly, and the single roadside IDS reviewed has an accuracy rate of 79.3% [1], [3].
+- Real hybrid datasets that comprise real vehicle and road data need to be created [2].
+- Attackers adapt their methods, but vehicle detectors have not been evaluated against such attacks [5].
+- There are no explainable, lightweight detectors for roadside and in-vehicle applications [16], [5].
+- There are very few studies that investigate ethical, legal and cost implications of real world deployments.
+ 
+---
+ 
+## 5. Conclusions
+ 
+This report reviewed 29 sources, including six in depth, focusing on intrusion detection in IoT smart transportation.
+ 
+- **RQ1:** The literature has identified attacks targeting roadside devices, onboard vehicle devices and other connected IoT devices. To identify these attacks, ML and DL approaches have been employed as opposed to statistical analysis.
+- **RQ2:** Most studies perform simulations on limited datasets. Results therefore depend heavily on the evaluation methodology.
+- **RQ3:** More research is required to evaluate transport infrastructure and real life scenarios with adaptive attackers. Lightweight explainable intrusion detection systems are also required.
+ 
+High accuracy in IDSs is insufficient for smart transport; the system also needs to be lightweight, robust and explainable. To address these gaps, shared, preprocessed transport datasets should be developed to assess the impact of adaptive attackers, and to investigate the legal and ethical issues surrounding automatic response.
+ 
+---
+ 
+## References
+ 
+*The six papers reviewed in detail are marked P1 to P6.*
+ 
+[1] A. Chowdhury, G. Karmakar, J. Kamruzzaman, R. Das, and S. H. S. Newaz, "An evidence theoretic approach for traffic signal intrusion detection," *Sensors*, vol. 23, no. 10, Art. no. 4646, May 2023, doi: 10.3390/s23104646.
+ 
+[2] S. A. Abdel Hakeem and H. Kim, "Advancing intrusion detection in V2X networks: A comprehensive survey on machine learning, federated learning, and edge AI for V2X security," *IEEE Trans. Intell. Transp. Syst.*, vol. 26, no. 8, pp. 11137–11205, Aug. 2025.
+ 
+[3] Y. Feng, S. E. Huang, W. Wong, Q. A. Chen, Z. M. Mao, and H. X. Liu, "On the cybersecurity of traffic signal control system with connected vehicles," *IEEE Trans. Intell. Transp. Syst.*, vol. 23, no. 9, pp. 16267–16279, Sep. 2022, doi: 10.1109/TITS.2022.3149449.
+ 
+[4] M. Dibaei et al., "An overview of attacks and defences on intelligent connected vehicles," arXiv:1907.07455, 2019.
+ 
+[5] M. S. Sani, S. Iranmanesh, and R. Raad, "The evolving security of the Internet of Vehicles: A survey from classical machine learning to large language models, adversarial robustness, and explainable AI," *Sensors*, vol. 26, no. 18, Art. no. 5862, Sep. 2026, doi: 10.3390/s26185862.
+ 
+[6] S. Rajapaksha, H. Kalutarage, M. O. Al-Kadri, A. Petrovski, G. Madzudzo, and M. Cheah, "AI-based intrusion detection systems for in-vehicle networks: A survey," *ACM Comput. Surv.*, vol. 55, no. 11, 2023.
+ 
+[7] B. Lampe and W. Meng, "A survey of deep learning-based intrusion detection in automotive applications," *Expert Syst. Appl.*, Art. no. 119771, 2023.
+ 
+[8] M. Almehdhar, A. Albaseer, M. A. Khan, et al., "Deep learning in the fast lane: A survey on advanced intrusion detection systems for intelligent vehicle networks," *IEEE Open J. Veh. Technol.*, Jan. 2024.
+ 
+[9] (P1) G. Thamilarasu and S. Chawla, "Towards deep-learning-driven intrusion detection for the Internet of Things," *Sensors*, vol. 19, no. 9, Art. no. 1977, Apr. 2019, doi: 10.3390/s19091977.
+ 
+[10] (P2) W. Rajeh et al., "Improved smart city security using a deep maxout network-based intrusion detection system with walrus optimization," *PeerJ Comput. Sci.*, vol. 11, Art. no. e2743, Mar. 2025, doi: 10.7717/peerj-cs.2743.
+ 
+[11] (P3) U. Tariq and T. A. Ahanger, "Employing SAE-GRU deep learning for scalable botnet detection in smart city infrastructure," *PeerJ Comput. Sci.*, vol. 11, Art. no. e2869, Apr. 2025, doi: 10.7717/peerj-cs.2869.
+ 
+[12] (P4) E. Gyamfi and A. Jurcut, "Intrusion detection in Internet of Things systems: A review on design approaches leveraging multi-access edge computing, machine learning, and datasets," *Sensors*, vol. 22, no. 10, Art. no. 3744, May 2022, doi: 10.3390/s22103744.
+ 
+[13] (P5) A. M. Banaamah and I. Ahmad, "Intrusion detection in IoT using deep learning," *Sensors*, vol. 22, no. 21, Art. no. 8417, 2022, doi: 10.3390/s22218417.
+ 
+[14] (P6) F. M. Al-Matarneh and B. A. Al-Hameli, "Optimization-driven machine learning intrusion detection systems for resource-constrained Internet of Things challenges: A systematic review and future directions," *PeerJ Comput. Sci.*, 2026, doi: 10.7717/peerj-cs.4048.
+ 
+[15] H. M. Song, J. Woo, and H. K. Kim, "In-vehicle network intrusion detection using deep convolutional neural network," *Veh. Commun.*, vol. 21, Art. no. 100198, Jan. 2020, doi: 10.1016/j.vehcom.2019.100198.
+ 
+[16] Devika S, P. Narang, and T. Alladi, "FedLiTeCAN: A federated lightweight transformer for fast and robust CAN bus intrusion detection," arXiv:2512.24088, 2025.
+ 
+[17] E. C. P. Neto, S. Dadkhah, R. Ferreira, A. Zohourian, R. Lu, and A. A. Ghorbani, "CICIoT2023: A real-time dataset and benchmark for large-scale attacks in IoT environment," *Sensors*, vol. 23, no. 13, Art. no. 5941, Jun. 2023, doi: 10.3390/s23135941.
+ 
+[18] M. A. Ferrag, O. Friha, D. Hamouda, L. Maglaras, and H. Janicke, "Edge-IIoTset: A new comprehensive realistic cyber security dataset of IoT and IIoT applications for centralized and federated learning," *IEEE Access*, vol. 10, pp. 40281–40306, 2022, doi: 10.1109/ACCESS.2022.3165809.
+ 
+[19] M.-J. Kang and J.-W. Kang, "Intrusion detection system using deep neural network for in-vehicle network security," *PLoS ONE*, vol. 11, no. 6, Art. no. e0155781, Jun. 2016, doi: 10.1371/journal.pone.0155781.
+ 
+[20] V. Tanksale, "Anomaly detection for controller area networks using long short-term memory," *IEEE Open J. Intell. Transp. Syst.*, vol. 1, pp. 253–265, 2020, doi: 10.1109/OJITS.2020.3043066.
+ 
+[21] Y. Liu et al., "Vehicular intrusion detection system for controller area network: A comprehensive survey and evaluation," arXiv:2505.17274, 2025.
+ 
+[22] M. Althunayyan, "A survey of learning-based intrusion detection systems for in-vehicle network," arXiv:2505.11551, 2025.
+ 
+[23] O. Ajibuwa, B. Hamdaoui, and A. A. Yavuz, "A survey on AI/ML-driven intrusion and misbehavior detection in networked autonomous systems: Techniques, challenges and opportunities," arXiv:2305.05040, 2023.
+ 
+[24] N. Moustafa, "A new distributed architecture for evaluating AI-based security systems at the edge: Network TON_IoT datasets," *Sustain. Cities Soc.*, vol. 72, Art. no. 102994, Sep. 2021.
+ 
+[25] A. Alsaedi, N. Moustafa, Z. Tari, A. Mahmood, and A. Anwar, "TON_IoT telemetry dataset: A new generation dataset of IoT and IIoT for data-driven intrusion detection systems," *IEEE Access*, vol. 8, pp. 165130–165150, 2020.
+ 
+[26] A. Sebastian et al., "Enhancing intrusion detection in Internet of Vehicles through federated learning," arXiv:2311.13800, 2023.
+ 
+[27] S. Alkadi, S. Al-Ahmadi, and M. M. Ben Ismail, "Better safe than never: A survey on adversarial machine learning applications towards IoT environment," *Appl. Sci.*, vol. 13, no. 10, Art. no. 6001, May 2023, doi: 10.3390/app13106001.
+ 
+[28] Y. Harbi, K. Medani, C. Gherbi, Z. Aliouat, and S. Harous, "Roadmap of adversarial machine learning in Internet of Things-enabled security systems," *Sensors*, vol. 24, no. 16, Art. no. 5150, Aug. 2024, doi: 10.3390/s24165150.
+ 
+[29] A. Alsaidlani, M. Rashid, and M. Aljabri, "Adversarial machine learning in industrial IoT: A systematic review of attack realism, defense trade-offs, and deployment gaps," *Sensors*, vol. 26, no. 16, Art. no. 5098, Aug. 2026, doi: 10.3390/s26165098.
+ 
 ---
 ## Earlier Work (Week 3 and Week 4)
 
